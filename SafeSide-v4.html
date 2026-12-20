@@ -1,0 +1,287 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SafeSide · Route studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f2;color:#163c36;font:14px/1.4 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}header{background:#103b35;color:white}header div,main{width:95%;max-width:1580px;margin:auto}header div,.row,nav,.tabs{display:flex;align-items:center;gap:9px}header div{height:54px}header b{font-size:23px;letter-spacing:-1px;margin-right:12px}header span{color:#c7e7d8}header button:first-of-type{margin-left:auto}button,select{cursor:pointer;background:white;border:1px solid #d4e1dc;border-radius:8px;padding:7px 11px;font:600 13px "Segoe UI";color:#17493f}button:hover,button.on{background:#126a56;color:white}header button{border:1px solid #60867a;background:transparent;color:white}header button:last-child{background:#d9f688;color:#163c36}nav{flex-wrap:wrap;padding:12px 0;justify-content:space-between}label{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px}input{accent-color:#157961}input[type=range]{width:120px}#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}section,article,aside{background:white;border:1px solid #dae5df;border-radius:13px;min-width:0;overflow:hidden}section{padding:10px 16px}section:first-child{background:#dff5a5}strong{display:block;font-size:clamp(21px,2vw,30px);letter-spacing:-1px}small{color:#516b65;font-size:12px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 335px;gap:12px}.row{padding:10px 13px;justify-content:space-between;flex-wrap:wrap}.map{height:clamp(310px,calc(100vh - 353px),720px);background:#e6eee4;position:relative}canvas{width:100%;height:100%;display:block;cursor:crosshair}#tip{position:absolute;top:10px;left:10px;background:#ffffffef;padding:8px;border-radius:8px;pointer-events:none;max-width:220px;font-size:12px}#tip:empty{display:none}aside{display:flex;flex-direction:column}#list{overflow:auto;flex:1;max-height:clamp(235px,calc(100vh - 438px),630px)}table{border-collapse:collapse;text-align:right;width:100%;font-size:13px}td,th{padding:7px;border-bottom:1px solid #edf0ec}td:first-child,th:first-child{text-align:left;padding-left:12px}th{position:sticky;top:0;background:#f4f7f5;font-weight:600}#summary{padding:10px 13px;background:#f6f9f5;font-size:13px;margin-top:auto}details{padding:12px 0}summary{cursor:pointer;font-weight:600}.pill{border-radius:30px;background:#e4f2ec;padding:3px 8px;font-size:12px}.muted{color:#607b74}#error{color:#9a331a}#budgetText{min-width:31px}#chart{display:flex;gap:7px;flex-wrap:wrap}#chart button{flex:1;text-align:left;min-width:110px}#chart i{display:block;height:6px;border-radius:4px;background:#9bd961;margin:7px 0}#chart button:hover small,#chart button.on small{color:white}button:disabled{opacity:.45} @media(max-width:900px){.grid{grid-template-columns:1fr}#stats{grid-template-columns:1fr 1fr}header span{display:none}.map{height:390px}#list{max-height:260px}header b{font-size:19px}button{padding:6px}}@media print{header button,nav button,#play,#tip{display:none}#list{max-height:none}.map{height:400px}.grid{display:block}*{print-color-adjust:exact}}
+body{background:#f1f4f9;color:#162844}header{background:#102442}header div{height:62px}header b{display:flex;align-items:center;gap:10px;font-size:24px}header span{color:#c3cfe2;border-left:1px solid #41516d;padding-left:20px}header button{border-color:#465873}header button:last-child{background:#caf979;color:#112843;border:none}button,select{color:#203958;border-color:#dce3ef;padding:8px 13px;transition:background .16s}button:hover,button.on,#play{background:#214ab6;color:white}#play:hover{background:#173582}nav{gap:12px;padding:16px 0}label,small,th,#summary{color:#526582}input{accent-color:#285bd6}#budgetText{color:#234bb2;background:#e1eaff;border-radius:6px;padding:4px 7px}section,aside,article,details{border:1px solid #dfe5ef;border-radius:16px;box-shadow:0 3px 9px #213a6010;background:white;overflow:hidden}#stats{gap:14px;margin:0 0 16px;grid-template-columns:repeat(4,1fr)}#stats section{position:relative;padding:14px 18px;background:white}#stats section:first-child{background:#143563;color:white}section:first-child small{color:#d1e0fb}section:first-child small:last-child{color:#ccfa82}section small{font-weight:600;display:block}section strong{display:block;letter-spacing:-1px;font-size:clamp(22px,2vw,32px);line-height:1.35;margin:3px 0}section svg{position:absolute;right:15px;top:15px;width:36px;height:36px;padding:8px;border-radius:12px;background:#eef2ff;color:#4162de}section:first-child svg{color:#caf979;background:#ffffff16}section:nth-child(3) svg{color:#087c73;background:#dcf7ee}section:last-child svg{color:#b56516;background:#fff1db}.grid{grid-template-columns:minmax(0,1fr) minmax(355px,31%);gap:16px}.row{padding:12px 16px}.row>b{font-size:16px;letter-spacing:-.4px}article .tabs{padding:3px;gap:2px;background:#edf1f8;border-radius:10px}article .tabs button{border:0;background:transparent;color:#556984;padding:7px 11px}article .tabs .on,article .tabs button:hover{color:white;background:#244ec0}.map{background:#e7ecf1;height:clamp(315px,100vh - 405px,700px)}#tip{box-shadow:0 4px 18px #1234;background:#102442;color:white;padding:12px}#list{max-height:clamp(280px,100vh - 430px,660px)}th,#summary{background:#f6f8fc}td,th{padding:9px}td:last-child,th:last-child{padding-right:16px}td:nth-child(4){font-weight:700;color:#007861}td button{padding:5px 10px;border-left:5px solid var(--bus,#3263ce);min-width:40px}tr:hover{background:#eff5ff}#summary{padding:16px}details{padding:16px 18px;margin:14px 0}#chart i{background:#42c5ad}summary{font-size:15px}
+@media(max-width:1100px){section svg{width:26px;height:26px;padding:5px;right:8px}#stats section{padding:12px}}
+@media(max-width:900px){.grid{grid-template-columns:1fr}#stats{grid-template-columns:1fr 1fr;gap:8px}.map{height:370px}nav{justify-content:flex-start}}
+@media(max-width:530px){section svg{display:none}header b{font-size:18px;margin:0}header button{padding:7px}section strong{font-size:19px}.row{padding:10px}nav{gap:8px}#stats small{font-size:11px}td,th{padding:6px}}
+@media print{.grid{display:block}#list{max-height:none}}
+</style>
+<header><div><b><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#caf979"/><path d="M8 23h11a4 4 0 0 0 0-8h-6a4 4 0 0 1 0-8h10" fill="none" stroke="#102442" stroke-width="3"/><circle cx="8" cy="23" r="3" fill="#102442"/><circle cx="23" cy="7" r="3" fill="#102442"/></svg>SafeSide</b><span>Route studio &nbsp; / &nbsp; Morning pickup · Simulation</span><button onclick="window.print()">Print</button><button id=save>Export plan ↓</button></div></header>
+<main><nav><label>Students<select id=size><option>100</option><option>250</option><option>500</option><option>1000</option></select></label>
+<label>Minimize<select id=mode><option value=risk>Weighted exposure</option><option value=count>Crossings</option></select></label>
+<label>Extra distance <input id=budget type=range min=0 max=30 step=5 value=10><output id=budgetText>10%</output></label>
+<label><input type=checkbox id=closure>Roadworks</label><div class=tabs><button id=newSeed>↻ &nbsp; New scenario</button><button id=reset>Reset</button></div></nav>
+<div id=error role=status></div><div id=stats></div>
+<div class=grid><article><div class=row><b id=title></b><div class=tabs><button id=baseline>Distance first</button><button id=plan>Optimized</button></div></div>
+<div class=map><canvas id=map aria-label="Pickup diagram with selectable boarding groups"></canvas><div id=tip></div></div>
+<div class=row><small><b style="color:#b64716">◆</b> Crossing &nbsp; <b style="color:#078363">●</b> Same side &nbsp; S School &nbsp; <span style="color:#b23a30">━</span> Closed</small><button id=play>▶ Trace bus</button></div></article>
+<aside><div class=row><b id=fleet></b><button id=all>All routes</button></div><div id=list></div><div id=summary></div></aside></div>
+<details id=trade><summary>Compare distance budgets</summary><p>Crossings avoided relative to the same distance-first plan. Select a budget to apply it.</p><div id=chart></div></details>
+<details><summary>How the routes are calculated</summary><p>Fictional street grid. Each two-person group has two boarding directions. The solver assigns groups to buses, chooses directed pickups and reorders stops. Buses begin and end at school. No immediate U-turns. Every 17th group requires same-side pickup. Routes are limited to 30 km and 20 seats per bus. The distance-first baseline also evaluates both curbs. Weighted mode prioritizes points saved per added metre. Local, collector and arterial crossings count as 1, 3 and 5 points per student. These are illustrative priorities, not collision probabilities.</p><p>Both plans are heuristic. The best result across the current and lower 5% budgets is retained. All figures compare simulated morning pickups. Trace playback indicates sequence only. Walking routes, stop legality, street conditions and time windows require independent review. No real dispatch use.</p></details></main>
+<script>function core(g,pct=10,mode='risk'){
+const {nodes,edges,groups,buses,school}=g,N=nodes.length
+const check=(x,m)=>{if(!x)throw Error(m)},pos=x=>Number.isSafeInteger(x)&&x>0
+const G=nodes.map(()=>new Map()),cache=new Map()
+check(G[school]&&groups.length&&buses.length&&Number.isFinite(pct)&&pct>=0,'Invalid input')
+for(let [a,b,m,c] of edges){
+ check(G[a]&&G[b]&&a!==b&&(pos(m)||m===0),'Invalid edge')
+ if(!c)G[a].set(b,Math.min(G[a].get(b)??Infinity,m))
+}
+function tree(a){
+ if(cache.has(a))return cache.get(a)
+ let d=new Float64Array(N).fill(Infinity),prev=[],q=[a],inQ=new Set(q)
+ d[a]=0
+ for(let i=0;i<q.length;i++){
+ const u=q[i];inQ.delete(u);if(u===school&&a!==school)continue
+ for(const [v,m] of G[u])if(d[u]+m<d[v]){
+ d[v]=d[u]+m;prev[v]=u
+ if(!inQ.has(v)){q.push(v);inQ.add(v)}
+ }
+ }
+ const t={d,prev};cache.set(a,t);return t
+}
+const D=(a,b)=>tree(a).d[b],sum=(r,k)=>r.reduce((s,o)=>s+o[k],0)
+const opts=groups.map((h,id)=>{
+ check(pos(h.size)&&pos(h.weight),'Invalid group')
+ const list=[]
+ for(let [a,b,cross,walk] of h.options){
+ check(G[a]&&G[b]&&Number.isInteger(cross)&&cross>=0&&cross<=h.size&&Number.isFinite(walk)&&walk>=0,'Invalid pickup')
+ if(!G[a].has(b)||h.must&&cross||walk>(h.maxWalk??Infinity)||!Number.isFinite(D(school,a)+D(b,school)))continue
+ list.push({id,a,b,cross,walk,risk:cross*h.weight,size:h.size,m:G[a].get(b)})
+ }
+ check(list.length,'No permitted reachable curb for group '+(id+1));return list
+})
+for(const b of buses)check(pos(b.capacity)&&pos(b.maxM),'Invalid bus')
+check(sum(buses,'capacity')>=sum(groups,'size'),'Insufficient seats')
+function length(r){let u=school,s=0;for(let o of r){s+=D(u,o.a)+o.m;u=o.b}return s+D(u,school)}
+function insert(R,id,choices){
+ let best=Infinity,move
+ R.forEach((r,k)=>{
+ if(sum(r,'size')+groups[id].size>buses[k].capacity)return
+ let m=length(r)
+ for(let j=0;j<=r.length;j++){
+ let a=r[j-1]?.b??school,b=r[j]?.a??school
+ for(let o of choices){
+ let delta=D(a,o.a)+o.m+D(o.b,b)-D(a,b)
+ if(delta<best&&m+delta<=buses[k].maxM){best=delta;move={r,j,o,delta}}
+ }
+ }
+ })
+ return move
+}
+const ids=groups.map((_,i)=>i),far=opts.map(l=>Math.min(...l.map(o=>D(school,o.a)+o.m+D(o.b,school))))
+let R,min=Infinity
+const total=r=>r.reduce((a,v)=>a+length(v),0)
+for(const order of [ids.slice().sort((a,b)=>groups[b].size-groups[a].size||far[b]-far[a]),ids,ids.slice().reverse(),ids.slice().sort((a,b)=>far[b]-far[a])]){
+ let r=buses.map(()=>[]),ok=true
+ for(let id of order){let m=insert(r,id,opts[id]);if(!m){ok=false;break}m.r.splice(m.j,0,m.o)}
+ if(ok&&total(r)<min){min=total(r);R=r}
+}
+check(R,'No complete plan found. Check capacity, connectivity and distance limits.')
+function refine(distanceOnly=false){
+ for(let pass=0;pass<3;pass++){
+ let changed=false
+ for(let id of ids){
+ let r=R.find(v=>v.some(o=>o.id===id)),j=r.findIndex(o=>o.id===id),m=length(r),o=r.splice(j,1)[0]
+ let v=insert(R,id,distanceOnly?opts[id]:[o])
+ if(v&&length(r)+v.delta<m){v.r.splice(v.j,0,o);changed=true}else r.splice(j,0,o)
+ }
+ if(!changed)break
+ }
+}
+function report(){
+ let fleet=R.map((r,k)=>{
+ let path=[school],service=[]
+ function drive(v){let a=path.at(-1),pr=tree(a).prev,tmp=[];while(v!==a){tmp.push(v);v=pr[v]}path.push(...tmp.reverse())}
+ for(let o of r){drive(o.a);service.push(path.length-1);path.push(o.b)}
+ drive(school)
+ return {bus:k+1,path,service,stops:r.slice(),metres:length(r),load:sum(r,'size'),cross:sum(r,'cross'),risk:sum(r,'risk')}
+ })
+ return {fleet,metres:total(R),cross:sum(fleet,'cross'),risk:sum(fleet,'risk')}
+}
+refine(true)
+const baseline=report(),cap=Math.floor(baseline.metres*(100+pct)/100),key=mode==='risk'?'risk':'cross'
+let winner=baseline
+const metric=mode==='risk'?'risk':'cross'
+const budgets=[...new Set([0,5,10,15,20,25,30,pct].filter(x=>x<=pct))]
+for(const allowance of budgets){
+ const bound=Math.floor(baseline.metres*(100+allowance)/100)
+ R=baseline.fleet.map(r=>r.stops.slice())
+ for(let pass=0;pass<3;pass++){
+ let used=total(R)
+ for(;;){
+ let best=0,v
+ R.forEach((r,k)=>{
+ let m=length(r)
+ r.forEach((old,j)=>{
+ const a=r[j-1]?.b??school,b=r[j+1]?.a??school
+ for(let o of opts[old.id]){
+ let delta=D(a,o.a)+o.m+D(o.b,b)-D(a,old.a)-old.m-D(old.b,b)
+ let benefit=(old[key]-o[key])/Math.max(1,delta)
+ if(benefit>best&&used+delta<=bound&&m+delta<=buses[k].maxM){best=benefit;v={r,j,o,delta}}
+ }
+ })
+ })
+ if(!v)break
+ v.r[v.j]=v.o;used+=v.delta
+ }
+ refine()
+}
+const candidate=report()
+ if(candidate[metric]<winner[metric]||candidate[metric]===winner[metric]&&candidate.metres<winner.metres)winner=candidate
+}
+return {baseline,plan:winner,cap,mode}
+}
+function scenario(n=100,seed=42,closure=false){
+const side=Math.ceil(Math.sqrt(n/2))+4,nodes=[],edges=[],groups=[],roads=[]
+const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+for(let i=0;i<side*side;i++){
+ let x=i%side,y=Math.floor(i/side)
+ nodes.push([x,y])
+ if(x<side-1){
+ let c=closure&&x===Math.floor(side/2)&&y>0&&y<side-1
+ if(y%4!==1)edges.push([i,i+1,120,c])
+ if(y%4!==3)edges.push([i+1,i,120,c])
+ }
+ if(y<side-1){edges.push([i,i+side,100],[i+side,i,100]);roads.push(i)}
+}
+for(let i=roads.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[roads[i],roads[j]]=[roads[j],roads[i]]}
+for(let i=0;i<n/2;i++){
+ const a=roads[i],b=a+side,w=[1,3,5][Math.floor(rand()*3)],west=rand()<.5
+ groups.push({size:2,weight:w,maxWalk:300,must:i%17===0,options:[[b,a,west?0:2,90],[a,b,west?2:0,90]]})
+}
+return {nodes,edges,groups,school:Math.floor(side/2)*(side+1),buses:Array.from({length:Math.ceil(n/20)},()=>({capacity:20,maxM:30000}))}
+}
+if(typeof module!=='undefined')module.exports={routePlan,scenario}
+function routePlan(g,pct=10,mode='risk'){
+ const {edges,nodes,groups,school,buses}=g
+ const index=new Map(),arcs=[],out=nodes.map(()=>[])
+ for(const [a,b,m,closed] of edges){
+ if(closed)continue
+ if(!out[a]||!out[b]||a===b||!Number.isSafeInteger(m)||m<=0)throw Error('Invalid edge')
+ const key=a+'/'+b
+ if(index.has(key))throw Error('Duplicate directed road')
+ index.set(key,arcs.length);out[a].push(arcs.length);arcs.push([a,b,m])
+ }
+ const hub=2*arcs.length,E=[]
+ arcs.forEach(([a,b,m],i)=>{
+ E.push([2*i,2*i+1,m])
+ if(a===school)E.push([hub,2*i,0])
+ if(b===school)E.push([2*i+1,hub,0])
+ for(const j of out[b])if(arcs[j][1]!==a&&!g.banned?.some(t=>t[0]===a&&t[1]===b&&t[2]===arcs[j][1]))E.push([2*i+1,2*j,0])
+ })
+ const result=core({nodes:Array(hub+1).fill(0),school:hub,edges:E,buses,groups:groups.map(h=>({...h,options:h.options.flatMap(([a,b,c,w])=>{
+ const i=index.get(a+'/'+b);return i===undefined?[]:[[2*i,2*i+1,c,w]]
+ })}))},pct,mode)
+ for(const sol of [result.baseline,result.plan])for(const r of sol.fleet){
+ const p=[school],service=[]
+ let n=0
+ r.path.forEach((v,k)=>{
+ if(v===hub||v%2)return
+ if(k===r.service[n]){service.push(p.length-1);n++}
+ p.push(arcs[v/2][1])
+ })
+ r.path=p;r.service=service
+ r.stops=r.stops.map(o=>({...o,a:arcs[o.a/2][0],b:arcs[o.a/2][1]}))
+ }
+ return result
+}
+</script><script>
+const $=x=>document.getElementById(x),km=x=>(x/1000).toFixed(2)+' km'
+let g,z,seed=42,bus=0,view='plan',marks=[],timer,step=0,epoch=0
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Trace bus'}
+function run(){
+ stop();epoch++;$('tip').textContent='';$('error').textContent=''
+ try{
+ g=scenario(+$('size').value,seed,$('closure').checked);g.banned=[[0,1,2]]
+ z=routePlan(g,+$('budget').value,$('mode').value)
+ $('budgetText').textContent=$('budget').value+'%';$('save').disabled=false
+ document.querySelector('.grid').hidden=false;show()
+ if($('trade').open)curve()
+ }catch(e){$('error').textContent=e.message;z=null;$('stats').innerHTML='';$('map').width=1;$('list').innerHTML='';$('summary').textContent='';$('save').disabled=true;$('chart').innerHTML=''}
+}
+function pick(k){if(!z)return;stop();bus=k;$('tip').textContent='';show()}
+const ink=i=>['#265ae0','#8e52cd','#008e99','#dd5973','#b77616','#455690','#327d51'][(i-1)%7]
+const icons=['M4 20l4-16m8 0 4 16M12 4v4m0 4v3m0 4v1','M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM9 12l2 2 4-5','M6 6h11a4 4 0 0 1 0 8H7a3 3 0 0 0 0 6h12M3 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0','M3 17l7-7 4 4 7-8M14 6h7v7']
+function show(){
+ const b=z.baseline,p=z.plan,r=z[view],gain=b.cross-p.cross
+ $('stats').innerHTML=[['Students crossing',p.cross,'From '+b.cross+' · '+(gain>=0?gain+' fewer':-gain+' more')+' per morning'],['Exposure points',p.risk,'From '+b.risk+' · Model weights'],['Fleet distance',km(p.metres),'From '+km(b.metres)],['Distance change',((p.metres/b.metres-1)*100).toFixed(1)+'%','Cap '+km(z.cap)]].map(([k,x,h],i)=>'<section><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg><small>'+k+'</small><strong>'+x+'</strong><small>'+h+'</small></section>').join('')
+ $('title').textContent=(bus?'Bus '+bus:'All buses')+' · Seed '+seed
+ $('fleet').textContent=bus?'Pickup order':'Fleet · '+p.fleet.length+' buses'
+ $('plan').className=view==='plan'?'on':'';$('baseline').className=view==='baseline'?'on':''
+ const route=r.fleet[bus-1]
+ $('list').innerHTML=route?'<table><tr><th>Stop</th><th>Group</th><th>Road</th><th>Cross</th></tr>'+route.stops.map((o,j)=>'<tr><td><button onclick="focusStop('+o.id+')">'+(j+1)+'</button></td><td>G'+(o.id+1)+'</td><td>'+road(o)+'</td><td>'+o.cross+'</td></tr>').join('')+'</table>':'<table><tr><th>Bus</th><th>Seats</th><th>Before</th><th>After</th><th>Plan km</th></tr>'+p.fleet.map((o,j)=>'<tr><td><button style="--bus:'+ink(j+1)+'" onclick="pick('+(j+1)+')">'+(j+1)+'</button></td><td>'+o.load+'/20</td><td>'+b.fleet[j].cross+'</td><td>'+o.cross+'</td><td>'+(o.metres/1000).toFixed(2)+'</td></tr>').join('')+'</table>'
+ $('summary').textContent=route?km(route.metres)+' · '+route.load+' seats used · '+route.cross+' crossing. Select a stop for details.':'Before and after count students crossing. Select a bus to inspect its route. Assignments may change.'
+ draw()
+}
+const road=o=>({1:'Local',3:'Collector',5:'Arterial'})[g.groups[o.id].weight]
+function draw(){
+ if(!z)return
+ const el=$('map'),w=el.clientWidth,h=el.clientHeight,c=el.getContext('2d')
+ el.width=w*2;el.height=h*2;c.scale(2,2)
+ const n=Math.sqrt(g.nodes.length)-1,pt=i=>[26+(w-52)*g.nodes[i][0]/n,24+(h-48)*g.nodes[i][1]/n]
+ const line=(a,b,color,size)=>{c.strokeStyle=color;c.lineWidth=size;c.beginPath();c.moveTo(...pt(a));c.lineTo(...pt(b));c.stroke()}
+ const dot=(x,y,r,col)=>{c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=col;c.fill()}
+ const text=(x,y,t,col)=>{c.fillStyle=col;c.textAlign='center';c.font='bold 11px Segoe UI';c.fillText(t,x,y+4)}
+ const rs=z[view].fleet.filter(r=>!bus||bus===r.bus)
+ marks=[]
+ c.lineCap='round'
+ const dx=(w-52)/n,dy=(h-48)/n
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+ const x=26+i*dx,y=24+j*dy,k=(i*19+j*31+i*j)%17
+ if(k<3){
+ c.fillStyle='#c6e3ce';c.fillRect(x,y,dx,dy)
+ for(let t=1;t<=3;t++)dot(x+dx*t/4,y+dy*(.35+.14*((k+t)%3)),Math.min(dx,dy)*.115,'#9aceaf')
+ }else if(dx>20&&dy>18){
+ c.fillStyle=k%2?'#d7dfe8':'#dae2eb'
+ c.fillRect(x+dx*.17,y+dy*.23,dx*.32,dy*.53)
+ c.fillRect(x+dx*.55,y+dy*.23,dx*.25,dy*(k%2?.33:.53))
+ }}
+ for(const [a,b,m,closed] of g.edges)line(a,b,closed?'#cc5246':'white',closed?4:Math.min(12,(h-48)/n*.45))
+ for(const r of rs)for(let j=1;j<r.path.length;j++)line(r.path[j-1],r.path[j],ink(r.bus),bus?5:2.8)
+ for(const r of rs)r.stops.forEach((o,j)=>{
+ const [x,y]=pt(o.a),v=pt(o.b)[1],cy=(v+y)/2,s=bus?8:Math.min(6,105/n)
+ marks.push({x,y:cy,o,k:r.bus})
+ c.save();c.translate(x,cy)
+ if(o.cross){c.rotate(Math.PI/4);c.fillStyle='white';c.fillRect(-s-1.5,-s-1.5,2*s+3,2*s+3);c.fillStyle='#cc4815';c.fillRect(-s,-s,2*s,2*s)}
+ else {dot(0,0,s+1.6,'white');dot(0,0,s,'#008367')}
+ c.restore()
+ if(bus){text(x,cy,j+1,'white');text(x+14,cy,v>y?'↓':'↑','#103b35')}
+ })
+ const [x,y]=pt(g.school);dot(x,y,13,'white');dot(x,y,11,'#102442');text(x,y,'S','#cdf979')
+ if(timer&&bus){
+ const p=rs[0].path,i=Math.floor(step),f=step-i
+ if(i>=p.length-1){stop();return}
+ const [x,y]=pt(p[i]),[a,b]=pt(p[i+1])
+ dot(x+(a-x)*f,y+(b-y)*f,10,'#143e36');dot(x+(a-x)*f,y+(b-y)*f,7,'#ffcb3d')
+ }
+}
+function focusStop(id){
+ const m=marks.find(t=>t.o.id===id);if(!m)return
+ const o=m.o
+ $('tip').textContent='G'+(id+1)+' · Bus '+m.k+' · '+road(o)+' · '+(o.a>o.b?'Northbound':'Southbound')+' · '+(o.cross?o.cross+' cross':'Same side')+' · '+o.walk+' m walk'+(g.groups[id].must?' · Mandatory':'')
+}
+$('map').onclick=e=>{const hit=marks.find(m=>Math.hypot(m.x-e.offsetX,m.y-e.offsetY)<10);if(hit){pick(hit.k);focusStop(hit.o.id)}else $('tip').textContent=''}
+$('play').onclick=()=>{if(!z)return;if(timer){stop();draw();return}if(!bus)pick(1);step=0;$('play').textContent='Stop trace';timer=setInterval(()=>{step+=.12;draw()},40)}
+$('all').onclick=()=>pick(0)
+for(const id of ['baseline','plan'])$(id).onclick=()=>{view=id;pick(bus)}
+$('budget').oninput=()=>$('budgetText').textContent=$('budget').value+'%'
+for(const id of ['size','mode','budget','closure'])$(id).onchange=()=>{if(id==='size')bus=0;view='plan';run()}
+$('newSeed').onclick=()=>{seed++;bus=0;run()}
+$('reset').onclick=()=>{seed=42;bus=0;view='plan';$('size').value=100;$('budget').value=10;$('mode').value='risk';$('closure').checked=false;run()}
+function curve(){
+ const token=++epoch;$('chart').innerHTML=''
+ function add(i){
+ if(!z||token!==epoch||!$('trade').open||i>30)return
+ const a=routePlan(g,i,$('mode').value),btn=document.createElement('button'),gain=a.baseline.cross-a.plan.cross
+ btn.className=i===+$('budget').value?'on':''
+ btn.innerHTML=i+'% budget<i style="width:'+Math.max(0,100*gain/Math.max(1,a.baseline.cross))+'%"></i>'+gain+' avoided<br><small>'+km(a.plan.metres)+'</small>'
+ btn.onclick=()=>{$('budget').value=i;view='plan';run()}
+ $('chart').append(btn);setTimeout(()=>add(i+5),35)
+ }add(0)
+}
+$('trade').ontoggle=()=>{if($('trade').open)curve()}
+$('save').onclick=()=>{if(!z)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({seed,network:g,...z},null,2)],{type:'application/json'}));a.download='SafeSide-plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+window.onresize=draw;run()
+</script></html>

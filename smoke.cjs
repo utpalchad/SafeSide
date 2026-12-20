@@ -1,0 +1,10 @@
+const fs=require('fs'),assert=require('node:assert/strict')
+const [eng,ui]=[...fs.readFileSync('SafeSide-v4.html','utf8').matchAll(/<script>([^]*?)<\/script>/g)].map(m=>m[1])
+assert.equal(eng.trim(),fs.readFileSync('engine.cjs','utf8').trim())
+const els={},ctx=new Proxy({},{get:()=>()=>{}})
+global.window={};global.document={querySelector:()=>({}),getElementById:id=>els[id]??={value:({budget:10,mode:'risk',size:100})[id],clientWidth:700,clientHeight:390,getContext:()=>ctx}}
+new Function(eng+'\n'+ui+'\npick(1);focusStop(marks[0].o.id)')()
+assert(els.tip.textContent.includes('Bus 1'))
+els.baseline.onclick();els.plan.onclick();els.closure.checked=true;els.closure.onchange();els.reset.onclick()
+assert(els.stats.innerHTML.includes('26.92 km'))
+els.size.value=250;els.budget.value=20;els.size.onchange();console.log(els.stats.innerHTML)
