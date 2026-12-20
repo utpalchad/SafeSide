@@ -14,7 +14,13 @@
 IIT Madras Road Safety Innovation Challenge & Hackathon 2027  
 **Theme 2 — Protecting Two-Wheeler Riders and Pedestrians**
 
-[Download standalone app](https://raw.githubusercontent.com/utpalchad/SafeSide/main/SafeSide-v4.html) · [Source code](engine.cjs) · [Benchmark data](comparison.csv)
+[![Live Demo](https://img.shields.io/badge/LIVE_DEMO-Open_SafeSide-CAF979?style=for-the-badge&labelColor=102442)](https://utpalchad.github.io/SafeSide/)
+
+### [Open the live SafeSide website](https://utpalchad.github.io/SafeSide/)
+
+**https://utpalchad.github.io/SafeSide/**
+
+[Download project ZIP](https://github.com/utpalchad/SafeSide/archive/refs/heads/main.zip) · [Standalone HTML](SafeSide-v4.html) · [Source code](engine.cjs) · [Benchmark data](comparison.csv)
 
 </div>
 
